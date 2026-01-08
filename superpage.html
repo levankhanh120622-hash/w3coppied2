@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>W3Schools Online Web Tutorials</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<style>
+    /* General Reset */
+    * {
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    body {
+        margin: 0;
+        padding: 0;
+    }
+    a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    /* Top Navigation */
+    .topnav {
+        background-color: #fff;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        padding: 0 15px;
+        height: 70px;
+        border-bottom: 1px solid #e2e2e2;
+    }
+    .logo {
+        width: 50px;
+        height: 50px;
+        margin-right: 25px;
+    }
+    .nav-link {
+        color: black;
+        text-align: center;
+        padding: 14px 16px;
+        font-size: 17px;
+        cursor: pointer;
+    }
+    .nav-link:hover {
+        background-color: #04AA6D;
+        color: white;
+        border-radius: 5px;
+    }
+    .nav-right {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .btn-dark {
+        background-color: #282A35;
+        color: white;
+        border-radius: 25px;
+        padding: 10px 20px;
+        font-weight: bold;
+    }
+    .btn-dark:hover { background-color: black; }
+    .btn-yellow {
+        background-color: #FFC0C7;
+        color: black;
+        border-radius: 25px;
+        padding: 10px 20px;
+        font-weight: bold;
+    }
+    .btn-login {
+        color: black;
+        background-color: #D9EEE1;
+        border-radius: 25px;
+        padding: 10px 25px;
+        font-weight: bold;
+    }
+
+    /* Sub Navigation */
+    .subnav {
+        background-color: #282A35;
+        overflow: auto;
+        white-space: nowrap;
+        padding: 10px 0;
+    }
+    .subnav a {
+        display: inline-block;
+        color: white;
+        text-align: center;
+        padding: 5px 20px;
+        text-decoration: none;
+        font-size: 17px;
+    }
+    .subnav a:hover {
+        background-color: black;
+    }
+
+    /* Hero Section */
+    .hero {
+        background-color: #282A35;
+        color: white;
+        text-align: center;
+        padding: 80px 20px;
+        position: relative;
+    }
+    .hero h1 {
+        font-size: 65px;
+        font-weight: 700;
+        margin: 0;
+    }
+    .hero h3 {
+        color: #FFC0C7;
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 20px;
+    }
+    .hero-search {
+        margin-top: 40px;
+        display: flex;
+        justify-content: center;
+    }
+    .search-container {
+        position: relative;
+        width: 100%;
+        max-width: 500px;
+    }
+    .search-input {
+        width: 100%;
+        padding: 15px 50px 15px 30px;
+        border-radius: 50px;
+        border: none;
+        font-size: 18px;
+        outline: none;
+    }
+    .search-btn {
+        position: absolute;
+        right: 5px;
+        top: 4px;
+        background-color: #04AA6D;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        cursor: pointer;
+        font-size: 18px;
+    }
+    .hero a.not-sure {
+        color: white;
+        display: block;
+        margin-top: 25px;
+        font-weight: bold;
+        text-decoration: underline;
+        font-size: 18px;
+    }
+
+    /* Language Sections */
+    .lang-section {
+        padding: 60px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column; /* Mobile first */
+        text-align: center;
+    }
+    @media (min-width: 992px) {
+        .lang-section {
+            flex-direction: row;
+            justify-content: space-evenly;
+            text-align: left;
+            padding: 80px 10%;
+        }
+        .lang-info {
+            max-width: 400px;
+            text-align: center;
+        }
+    }
+    
+    .lang-info h1 { font-size: 80px; margin: 0; }
+    .lang-info p { font-size: 18px; font-weight: bold; margin: 20px 0; }
+    
+    .btn-green {
+        background-color: #04AA6D;
+        color: white;
+        padding: 12px 40px;
+        border-radius: 25px;
+        font-size: 18px;
+        display: inline-block;
+        margin: 5px;
+        width: 200px;
+    }
+    .btn-green:hover { background-color: #059862; }
+    
+    .btn-light {
+        background-color: #FFF4A3;
+        color: black;
+        padding: 12px 40px;
+        border-radius: 25px;
+        font-size: 18px;
+        display: inline-block;
+        margin: 5px;
+        width: 200px;
+    }
+    .btn-dark-outline {
+        background-color: #282A35;
+        color: white;
+        padding: 12px 40px;
+        border-radius: 25px;
+        font-size: 18px;
+        display: inline-block;
+        margin: 5px;
+        width: 200px;
+    }
+
+    /* Code Box Styles */
+    .code-box {
+        background-color: white;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        width: 90%;
+        max-width: 500px;
+        padding: 20px;
+        border-radius: 5px;
+        text-align: left;
+        margin-top: 30px;
+    }
+    .code-header { font-weight: bold; margin-bottom: 10px; font-size: 20px; }
+    .code-content {
+        background-color: #E7E9EB;
+        padding: 15px;
+        border-left: 4px solid #04AA6D;
+        font-family: monospace;
+        color: black;
+        margin-bottom: 20px;
+        min-height: 150px;
+        white-space: pre-wrap;
+    }
+    .btn-try {
+        background-color: #04AA6D;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 25px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    /* Specific Section Colors */
+    .section-html { background-color: #D9EEE1; } /* Light Green/Gray */
+    .section-css { background-color: #FFF4A3; } /* Light Yellow */
+    .section-js { background-color: #282A35; color: white; } /* Dark */
+    .section-python { background-color: #F3ECEA; } /* Light Pink/Gray */
+    .section-sql { background-color: #96D4D4; } /* Light Blue */
+
+    /* Adjustments for Dark Section */
+    .section-js .btn-light { background-color: white; color: black; }
+    .section-js .code-content { background-color: #fff; color: black; border-left: 4px solid #fff; }
+
+    /* Footer */
+    footer {
+        background-color: #282A35;
+        color: white;
+        padding: 50px 20px;
+        text-align: center;
+    }
+    .footer-links a {
+        display: inline-block;
+        margin: 10px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="topnav">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/W3Schools_logo.svg" alt="W3Schools Logo" class="logo">
+    <a class="nav-link">Tutorials <i class="fa fa-caret-down"></i></a>
+    <a class="nav-link">References <i class="fa fa-caret-down"></i></a>
+    <a class="nav-link">Exercises <i class="fa fa-caret-down"></i></a>
+    <a class="nav-link">Certificates <i class="fa fa-caret-down"></i></a>
+    
+    <div class="nav-right">
+        <a class="nav-link btn-dark">Pro</a>
+        <a class="nav-link btn-yellow">Get Certified</a>
+        <a class="nav-link btn-yellow">Create Website</a>
+        <a class="nav-link btn-login">Log in</a>
+    </div>
+</div>
+
+<div class="subnav">
+    <a href="#">HTML</a>
+    <a href="#">CSS</a>
+    <a href="#">JAVASCRIPT</a>
+    <a href="#">SQL</a>
+    <a href="#">PYTHON</a>
+    <a href="#">JAVA</a>
+    <a href="#">PHP</a>
+    <a href="#">HOW TO</a>
+    <a href="#">W3.CSS</a>
+    <a href="#">C</a>
+    <a href="#">C++</a>
+    <a href="#">C#</a>
+    <a href="#">BOOTSTRAP</a>
+    <a href="#">REACT</a>
+</div>
+
+<div class="hero">
+    <h1>Learn to Code</h1>
+    <h3>With the world's largest web developer site.</h3>
+    
+    <div class="hero-search">
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search our tutorials, e.g. HTML">
+            <button class="search-btn"><i class="fa fa-search"></i></button>
+        </div>
+    </div>
+    
+    <a href="#" class="not-sure">Not Sure Where To Begin?</a>
+</div>
+
+<div class="lang-section section-html">
+    <div class="lang-info">
+        <h1>HTML</h1>
+        <p>The language for building web pages</p>
+        <a href="#" class="btn-green">Learn HTML</a>
+        <a href="#" class="btn-light">Video Tutorial</a>
+        <a href="#" class="btn-dark-outline">HTML Reference</a>
+        <a href="#" class="btn-yellow">Get Certified</a>
+    </div>
+    <div class="code-box">
+        <div class="code-header">HTML Example:</div>
+        <div class="code-content">
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;title&gt;HTML Tutorial&lt;/title&gt;
+&lt;body&gt;
+
+&lt;h1&gt;This is a heading&lt;/h1&gt;
+&lt;p&gt;This is a paragraph.&lt;/p&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+        </div>
+        <button class="btn-try">Try it Yourself &raquo;</button>
+    </div>
+</div>
+
+<div class="lang-section section-css">
+    <div class="lang-info">
+        <h1>CSS</h1>
+        <p>The language for styling web pages</p>
+        <a href="#" class="btn-green">Learn CSS</a>
+        <a href="#" class="btn-dark-outline">CSS Reference</a>
+        <a href="#" class="btn-yellow">Get Certified</a>
+    </div>
+    <div class="code-box">
+        <div class="code-header">CSS Example:</div>
+        <div class="code-content">
+body {
+  background-color: lightblue;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+}
+
+p {
+  font-family: verdana;
+  font-size: 20px;
+}
+        </div>
+        <button class="btn-try">Try it Yourself &raquo;</button>
+    </div>
+</div>
+
+<div class="lang-section section-js">
+    <div class="lang-info">
+        <h1>JavaScript</h1>
+        <p>The language for programming web pages</p>
+        <a href="#" class="btn-green">Learn JavaScript</a>
+        <a href="#" class="btn-light">JS Reference</a>
+        <a href="#" class="btn-yellow">Get Certified</a>
+    </div>
+    <div class="code-box">
+        <div class="code-header" style="color:black;">JavaScript Example:</div>
+        <div class="code-content">
+&lt;button onclick="myFunction()"&gt;Click Me!&lt;/button&gt;
+
+&lt;script&gt;
+function myFunction() {
+  let x = document.getElementById("demo");
+  x.style.fontSize = "25px";
+  x.style.color = "red";
+}
+&lt;/script&gt;
+        </div>
+        <button class="btn-try">Try it Yourself &raquo;</button>
+    </div>
+</div>
+
+<div class="lang-section section-python">
+    <div class="lang-info">
+        <h1>Python</h1>
+        <p>A popular programming language</p>
+        <a href="#" class="btn-green">Learn Python</a>
+        <a href="#" class="btn-dark-outline">Python Reference</a>
+        <a href="#" class="btn-yellow">Get Certified</a>
+    </div>
+    <div class="code-box">
+        <div class="code-header">Python Example:</div>
+        <div class="code-content">
+if 5 > 2:
+  print("Five is greater than two!")
+        </div>
+        <button class="btn-try">Try it Yourself &raquo;</button>
+    </div>
+</div>
+
+<div class="lang-section section-sql">
+    <div class="lang-info">
+        <h1>SQL</h1>
+        <p>A language for accessing databases</p>
+        <a href="#" class="btn-green">Learn SQL</a>
+        <a href="#" class="btn-dark-outline">SQL Reference</a>
+        <a href="#" class="btn-yellow">Get Certified</a>
+    </div>
+    <div class="code-box">
+        <div class="code-header">SQL Example:</div>
+        <div class="code-content">
+SELECT * FROM Customers
+WHERE Country='Mexico';
+        </div>
+        <button class="btn-try">Try it Yourself &raquo;</button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-links">
+        <a href="#">Quizzes</a>
+        <a href="#">Exercises</a>
+        <a href="#">Certificates</a>
+        <a href="#">Upgrade</a>
+        <a href="#">Spaces</a>
+        <a href="#">Support</a>
+        <a href="#">Newsletter</a>
+    </div>
+    <p style="margin-top: 30px; font-size: 14px;">
+        W3Schools is optimized for learning and training. Examples might be simplified to improve reading and learning.<br>
+        Tutorials, references, and examples are constantly reviewed to avoid errors, but we cannot warrant full correctness of all content.<br>
+        Copyright 1999-2026 by Refsnes Data. All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>
